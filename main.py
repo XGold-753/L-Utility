@@ -6,7 +6,7 @@ from modules import updateManager
 from modules.amberModule import amberManager
 
 print(f"[Info] Universal XML AppServices CSS v1.0a")
-print(f"[Info] ::bag.xml. :: 2025")
+print(f"[Info] ::bag.xml. :: 2025-2027")
 
 app = Flask(__name__)
 

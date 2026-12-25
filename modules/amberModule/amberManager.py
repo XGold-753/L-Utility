@@ -103,6 +103,10 @@ def XMLAmberRetrieval(version, clientType, extension1, extension2, extension3): 
                 "verified": userinfo[4],
                 "avatar": userinfo[3]
             },
+            "category": {
+                "categoryID": row[11],
+                "categoryName": row[12]
+            },
             "justShowOff": row[10],
             })
 

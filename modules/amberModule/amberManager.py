@@ -51,7 +51,6 @@ def XMLAmberRetrieval(version, clientType, extension1, extension2, extension3): 
             "name": row[1],
             "description": row[2],
             "date": row[3],
-            "version": row[8],
             "itmlLink": row[4],
             "icon": row[5],
             "authorID": row[6],
@@ -66,6 +65,16 @@ def XMLAmberRetrieval(version, clientType, extension1, extension2, extension3): 
                 "verified": userinfo[4],
                 "avatar": userinfo[3]
             },
+            "compInfo": {
+                "isMobile": row[11],
+                "isApp" row[12],
+                "minimumOS": row[13],
+
+            }
+            "versionInfo": {
+                "version": row[8],
+                "whatsNew": row[14]
+            }
             "publisher": row[7],
         })
 
@@ -76,7 +85,7 @@ def XMLAmberRetrieval(version, clientType, extension1, extension2, extension3): 
             "displayName": row[2],
             "avatar": row[3],
             "verified": row[4],
-            "posts": [] #<--- how do i append somethign here
+            "posts": [] #<--- how do i append somethign here.(UPDATE 2026/26/12 not necessary anymore idk i solved this somehow)
         })
 
     for row in posts:

@@ -17,7 +17,12 @@ def UDHandleCheck(version, clientType, extension1, extension2, extension3):
 
     print(f"[Update Manager] {appName} update check requested for client of type {clientType}, with version {version}.")
 
+    # discord is the next due implementation!
 
+
+
+    
+    # also this is just mobilemali, discord classic needs urgent implementation too.
     # type 2 is finished, uid verification will be added later
     if(clientType == "2"):
         print(f"[Update Manager] Processing Update Query type of 2. Amalgum Hash present is {extension1} (version {version})")

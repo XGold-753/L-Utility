@@ -70,11 +70,11 @@ def XMLAmberRetrieval(version, clientType, extension1, extension2, extension3): 
                 "isApp": row[12],
                 "minimumOS": row[13],
 
-            }
+            },
             "versionInfo": {
                 "version": row[8],
                 "whatsNew": row[14]
-            }
+            },
             "publisher": row[7],
         })
 

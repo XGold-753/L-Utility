@@ -67,7 +67,7 @@ def XMLAmberRetrieval(version, clientType, extension1, extension2, extension3): 
             },
             "compInfo": {
                 "isMobile": row[11],
-                "isApp" row[12],
+                "isApp": row[12],
                 "minimumOS": row[13],
 
             }

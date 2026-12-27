@@ -35,7 +35,7 @@ def UDHandleCheck(version, clientType, extension1, extension2, extension3):
         cursor.execute("SELECT * FROM versionregister WHERE version = %s AND clientType = %s", (version, integType))
         row = cursor.fetchone()
         # 0 versionid, 1clienttype, 2ver, 3amal, udh, 5ks, 6msg 7 title
-        print(f"[Database Manager] Initiated connection with database, {len(row)} amount of entries have been selected.") #this dorsnt make sense cuz of fetchone but idc ill lrsrbve it in"2
+        print(f"[Database Manager] Initiated connection with database, database query completed.") #this dorsnt make sense cuz of fetchone but idc ill lrsrbve it in"2
         if row is None:
             print(f"[Update Manager] Invalid version or amalgum hash, the provided set does not exist and may have been tampered with.")
             response = {

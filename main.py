@@ -3,7 +3,10 @@ import config
 
 
 from modules import updateManager
+
+#amber client type 2 api
 from modules.amberModule import amberManager
+from modules.amberModule import sessionInstantiator
 
 print(f"[Info] Universal XML AppServices CSS v1.0a")
 print(f"[Info] ::bag.xml. :: 2025-2027")
@@ -36,10 +39,10 @@ def XMLAmberRouter():
 
 @app.route('/amber/setUID', methods=['GET'])
 def initiateAppID():
-    b2_parameter = request.args.get('uuid')
-    print(f"[Test] UUID {b2_parameter} XML")
-    return None
-    
+    uuid = request.args.get('uuid')
+    print(f"[Test] UUID {uuid} XML")
+    return sessionInstantiator.UIDProcessing(uuid)
+
 if __name__ == '__main__':
     app.run(port=config.PORT, host="0.0.0.0", debug=False)
     print(f"[Core] Shutdown sequence completed.")

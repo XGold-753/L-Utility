@@ -38,7 +38,7 @@ def UIDProcessing(target_uuid): #1
 
 
     #404 error
-        instantiator = bcrypt.hashpw(
+    instantiator = bcrypt.hashpw(
         target_uuid.encode("utf-8"), bcrypt.gensalt()
     ).decode("utf-8")   # store it as a normal string
 

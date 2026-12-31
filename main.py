@@ -34,8 +34,10 @@ def XMLAmberRouter():
 
     return amberManager.XMLAmberRetrieval(ver_param, type_param, a1_parameter, b2_parameter, c3_parameter)
 
-
-
+@app.route('/amber/setUID', methods=['GET'])
+def initiateAppID():
+    b2_parameter = request.args.get('uuid')
+    print(f"[Test] UUID {b2_parameter} XML")
 if __name__ == '__main__':
     app.run(port=config.PORT, host="0.0.0.0", debug=False)
     print(f"[Core] Shutdown sequence completed.")

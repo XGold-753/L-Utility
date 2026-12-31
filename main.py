@@ -38,6 +38,8 @@ def XMLAmberRouter():
 def initiateAppID():
     b2_parameter = request.args.get('uuid')
     print(f"[Test] UUID {b2_parameter} XML")
+    return None
+    
 if __name__ == '__main__':
     app.run(port=config.PORT, host="0.0.0.0", debug=False)
     print(f"[Core] Shutdown sequence completed.")

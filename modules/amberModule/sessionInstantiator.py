@@ -23,7 +23,7 @@ def UIDProcessing(target_uuid): #1
         cnx.close()
 
     if is_row:
-        print("[Auth Manager] UID already registered")
+        print("[Auth Manager] Client already registered, inheriting and restoring!")
         return {
             "code": "1",
             "data": {
@@ -33,19 +33,49 @@ def UIDProcessing(target_uuid): #1
                 }
             },
             "success": True,
-            "message": "Client found."
+            "message": "Authenticated."
         }
 
 
+    #404 error
+        instantiator = bcrypt.hashpw(
+        target_uuid.encode("utf-8"), bcrypt.gensalt()
+    ).decode("utf-8")   # store it as a normal string
+
+    cnx.reconnect()
+    cursor = cnx.cursor()
+
+    try:
+        cursor.execute(
+            "INSERT INTO amber_clients (uid, instantiator) VALUES (%s, %s)",
+            (target_uuid, instantiator)
+        )
+        cnx.commit() 
+    finally:
+        cursor.close()
+        cnx.close()
+
+    print("[Auth Manager] New client has been registered.")
+    return {
+        "code": "1",
+        "data": {
+            "currentSession": {
+                "uid": target_uuid,
+                "instantiator": instantiator
+            }
+        },
+        "success": True,
+        "message": "Success"
+    }
 
 
 
     response = {
-        "code": "0",
+        "code": None,
         "data": {
             "currentSession": {
-                "instantiator": "is_row[1]",
-                "uid": "is_row[0]"
+                "instantiator": None,
+                "uid": None
             }
         },
         "success": False,

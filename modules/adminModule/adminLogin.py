@@ -6,7 +6,7 @@ def authenticate(id, secret):
     cursor = cnx.cursor(buffered=True)
 
     cursor.execute("SELECT * FROM admin_table WHERE id = %s AND passwd = %s", (id, secret))
-        row = cursor.fetchone()
+    row = cursor.fetchone()
 
     print("[Admin] Userdatabase query complete.")
 

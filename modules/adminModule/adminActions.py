@@ -118,10 +118,10 @@ def retrieveEverything(code, amalgumOfNewestVer, id):
                     "clientType": version[1],
                     "version": version[2],
                     "amalgumHash": version[3],
-                    "updateAvailable": version[3],
-                    "killStatus": version[4],
-                    "message": version[5],
-                    "title": version[6]
+                    "updateAvailable": version[4],
+                    "killStatus": version[5],
+                    "message": version[6],
+                    "title": version[7]
                 })
 
             for post in posts:

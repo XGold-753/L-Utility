@@ -9,7 +9,8 @@ def authenticate(id, secret):
     row = cursor.fetchone()
 
     print(f"[Admin] Userdatabase query complete.") #this dorsnt make sense cuz of fetchone but idc ill lrsrbve it in"2
-        if row is None:
+
+    if row is None:
             print(f"[Admin] No corresponding admin account has been found.")
             response = {
                 "code": "0",
@@ -17,10 +18,10 @@ def authenticate(id, secret):
                 "success": False,
                 "error": "Please re-check your credentials"
             }   
-            return jsonify(response)
-        elif row:
+        return jsonify(response)
+    elif row:
 
-            print(f"[Admin] Found account. Welcome!")
+        print(f"[Admin] Found account. Welcome!")
 
             response = {
                 "code": row[0],
@@ -30,7 +31,7 @@ def authenticate(id, secret):
                 "success": True,
                 "error": ""
             }
-            return jsonify(response)
+        return jsonify(response)
             
 
     return None

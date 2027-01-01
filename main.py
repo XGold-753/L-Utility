@@ -5,6 +5,7 @@ import config
 from modules import updateManager
 
 from modules.adminModule import adminLogin
+from modules.adminModule import adminActions
 #amber client type 2 api
 from modules.amberModule import amberManager
 from modules.amberModule import sessionInstantiator
@@ -53,6 +54,15 @@ def giveAdminAccess():
     secret = request.args.get('secret')
 
     return adminLogin.authenticate(id, secret)
+
+    
+# admin cmds. client 5
+@app.route('/admin/retrieveAll', methods=['GET'])
+def populate():
+    id = request.args.get('c')
+    amalgum = request.args.get('a')
+    user = request.args.get('i')
+    return adminActions.retrieveEverything(id, amalgum, user)
 
 if __name__ == '__main__':
     app.run(port=config.PORT, host="0.0.0.0", debug=False)

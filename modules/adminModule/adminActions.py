@@ -155,4 +155,11 @@ def retrieveEverything(code, amalgumOfNewestVer, id):
 
             return jsonify(response)
 
-    return None
+    # continue
+    response = {
+            "update": 1,
+            "kill": 1,
+            "outdateHead": "Invalid Version",
+            "text": "The version you're using does not exist."
+        }
+    return jsonify(response)

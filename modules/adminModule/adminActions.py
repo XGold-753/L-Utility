@@ -18,10 +18,23 @@ def retrieveEverything(code, amalgumOfNewestVer, id):
         response = {
             "update": 1,
             "kill": 1,
-            "outdateHead": "Invalid Version",
-            "text": "The version you're using does not exist."
+            "outdateHead": "Error",
+            "text": "An error occured"
         }
         return jsonify(response)
     else:
-        print(f"[Admin] Complaet?")
+        cursor.execute("SELECT * FROM versionregister WHERE amalgumHash = %s", (amalgumOfNewestVer))
+        row = cursor.fetchone()
+
+        if row is None:
+            response = {
+            "update": 1,
+            "kill": 1,
+            "outdateHead": "Invalid",
+            "text": "An error occured"
+            }
+            return jsonify(response)
+        else:
+            print(f"[Admin] Successfully authenticated. Giving data.")
+
     return None

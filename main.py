@@ -4,6 +4,7 @@ import config
 
 from modules import updateManager
 
+from modules.adminModule import adminLogin
 #amber client type 2 api
 from modules.amberModule import amberManager
 from modules.amberModule import sessionInstantiator
@@ -40,8 +41,18 @@ def XMLAmberRouter():
 @app.route('/amber/setUID', methods=['GET'])
 def initiateAppID():
     uuid = request.args.get('uuid')
-    print(f"[Test] UUID {uuid} XML")
     return sessionInstantiator.UIDProcessing(uuid)
+
+
+
+
+# admin cmds. client 5
+@app.route('/admin/login', methods=['POST'])
+def giveAdminAccess():
+    id = request.args.get('id')
+    id = request.args.get('secret')
+
+    return adminLogin.authenticate(id, secret)
 
 if __name__ == '__main__':
     app.run(port=config.PORT, host="0.0.0.0", debug=False)

@@ -51,6 +51,7 @@ def UDHandleCheck(version, clientType, extension1, extension2, extension3):
             }   
             return jsonify(response)
         elif row:
+
             print(f"[Update Manager] Returning response, version {row[2]} with verID {row[0]} has an update status of {row[4]} and a kill status of {row[5]}.")
             success = True
             if not row[4]:

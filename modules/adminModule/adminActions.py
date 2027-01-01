@@ -23,7 +23,7 @@ def retrieveEverything(code, amalgumOfNewestVer, id):
         }
         return jsonify(response)
     else:
-        cursor.execute("SELECT * FROM versionregister WHERE amalgumHash = %s", (amalgumOfNewestVer))
+        cursor.execute("SELECT * FROM versionregister WHERE amalgumHash = %s",(amalgumOfNewestVer,))
         row = cursor.fetchone()
 
         if row is None:
@@ -36,5 +36,6 @@ def retrieveEverything(code, amalgumOfNewestVer, id):
             return jsonify(response)
         else:
             print(f"[Admin] Successfully authenticated. Giving data.")
+
 
     return None

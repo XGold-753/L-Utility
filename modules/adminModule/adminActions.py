@@ -10,6 +10,18 @@ def retrieveEverything(code, amalgumOfNewestVer, id):
 
     print(f"[Admin] Data called, checking for permissions.")
     
-    cursor.execute("SELECT * FROM admin_table WHERE adminSecret = %s AND clientType = %s", (version, integType))
+    cursor.execute("SELECT * FROM admin_table WHERE adminSecret = %s AND id = %s", (code, id))
     row = cursor.fetchone()
+
+    if row is None:
+        print(f"[Admin] Search went negative, admin account doesnt exist, stopping!")
+        response = {
+            "update": 1,
+            "kill": 1,
+            "outdateHead": "Invalid Version",
+            "text": "The version you're using does not exist."
+        }
+        return jsonify(response)
+    else:
+        print(f"[Admin] Complaet?")
     return None

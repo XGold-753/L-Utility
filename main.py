@@ -50,7 +50,7 @@ def initiateAppID():
 @app.route('/admin/login', methods=['POST'])
 def giveAdminAccess():
     id = request.args.get('id')
-    id = request.args.get('secret')
+    secret = request.args.get('secret')
 
     return adminLogin.authenticate(id, secret)
 

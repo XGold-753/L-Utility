@@ -18,7 +18,7 @@ def authenticate(id, secret):
                 "success": False,
                 "error": "Please re-check your credentials"
             }   
-        return jsonify(response)
+            return jsonify(response)
     elif row:
 
         print(f"[Admin] Found account. Welcome!")
@@ -31,7 +31,7 @@ def authenticate(id, secret):
                 "success": True,
                 "error": ""
             }
-        return jsonify(response)
+            return jsonify(response)
             
 
     return None
